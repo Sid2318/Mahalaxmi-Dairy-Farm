@@ -1,0 +1,10 @@
+{
+  "name": "mahalaxmi-quotation",
+  "version": "1.0.0",
+  "description": "Mahalaxmi Dairy Farm quotation website (backend + frontend)",
+  "private": true,
+  "scripts": {
+    "start": "npm start --prefix backend",
+    "install-all": "npm install --prefix backend"
+  }
+}

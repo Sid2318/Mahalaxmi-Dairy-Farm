@@ -1,0 +1,75 @@
+:root {
+  --green: #1f7a4d;
+  --green-dark: #155c39;
+  --cream: #fbf8f1;
+  --ink: #222;
+  --muted: #6b7280;
+  --border: #e5e2d8;
+  --accent: #e8a33d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.page { max-width: 980px; margin: 0 auto; padding: 24px 16px 64px; }
+
+.hero {
+  background: linear-gradient(135deg, var(--green), var(--green-dark));
+  color: #fff;
+  border-radius: 16px;
+  padding: 32px 28px;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+.hero h1 { margin: 0; font-size: 2rem; letter-spacing: 1px; }
+.tagline { margin: 6px 0 18px; opacity: 0.9; font-style: italic; }
+.company-meta {
+  display: flex; flex-wrap: wrap; gap: 8px 20px;
+  justify-content: center; font-size: 0.85rem; opacity: 0.95;
+}
+.company-meta a { color: #fff; text-decoration: underline; }
+.address { margin: 14px 0 0; font-size: 0.85rem; opacity: 0.85; }
+
+.toolbar { margin: 28px 0 8px; display: flex; justify-content: flex-end; }
+.search {
+  width: 100%; max-width: 320px; padding: 10px 14px;
+  border: 1px solid var(--border); border-radius: 10px;
+  font-size: 0.95rem; outline: none;
+}
+.search:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(31,122,77,0.15); }
+
+.category { margin-top: 26px; }
+.category-title {
+  color: var(--green-dark); border-left: 4px solid var(--accent);
+  padding-left: 10px; font-size: 1.15rem;
+}
+
+.table-wrap {
+  overflow-x: auto; border: 1px solid var(--border);
+  border-radius: 12px; background: #fff;
+}
+table { width: 100%; border-collapse: collapse; min-width: 620px; }
+thead th {
+  background: #f3efe4; color: var(--green-dark); text-align: left;
+  padding: 12px 14px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.4px;
+}
+tbody td { padding: 11px 14px; border-top: 1px solid var(--border); font-size: 0.92rem; }
+tbody tr:hover { background: #faf7ef; }
+.item-name { font-weight: 600; }
+.mrp { color: var(--muted); text-decoration: line-through; }
+.final { color: var(--green-dark); font-weight: 700; }
+.brand {
+  background: #eef5f0; color: var(--green-dark);
+  padding: 2px 8px; border-radius: 999px; font-size: 0.78rem;
+}
+
+.state { text-align: center; padding: 60px 20px; color: var(--muted); font-size: 1rem; }
+.state.error { color: #b91c1c; }
+.footer { margin-top: 40px; text-align: center; font-size: 0.85rem; color: var(--muted); }
+.muted { opacity: 0.8; }
