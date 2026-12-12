@@ -54,13 +54,9 @@ a { color: inherit; }
 }
 .nav-brand em { font-style: normal; color: var(--accent-dark); font-weight: 700; }
 .nav-logo {
-  height: 40px;
-  width: 40px;
+  height: 44px;
+  width: 44px;
   object-fit: contain;
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 35%, #fff7e6, #ffe9bf);
-  padding: 2px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
 }
 .nav-links { display: flex; align-items: center; gap: 22px; }
 .nav-links a { text-decoration: none; font-weight: 600; color: var(--ink); font-size: 0.95rem; }
@@ -90,15 +86,11 @@ a { color: inherit; }
   color: #fff;
 }
 .hero-logo {
-  width: 120px;
-  height: 120px;
+  width: 130px;
+  height: 130px;
   object-fit: contain;
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 35%, #fffaf0, #ffe6b3);
-  padding: 8px;
-  margin-bottom: 18px;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3);
-  border: 3px solid rgba(255, 255, 255, 0.6);
+  margin-bottom: 16px;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.35));
 }
 .hero-eyebrow {
   display: inline-block;

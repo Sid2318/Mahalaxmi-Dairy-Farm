@@ -4,9 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mahalaxmi Dairy Farm — Price List</title>
-    <link rel="icon" type="image/png" href="/logo.png" />
-    <link rel="apple-touch-icon" href="/logo.png" />
-    <link rel="stylesheet" href="/styles.css" />
+    <link rel="icon" type="image/png" href="/assets/logo.png" />
+    <link rel="apple-touch-icon" href="/assets/logo.png" />
+    <link rel="stylesheet" href="/css/styles.css" />
 
     <!-- React + ReactDOM + Babel (no build step needed) -->
     <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
@@ -15,6 +15,17 @@
   </head>
   <body>
     <div id="root"></div>
-    <script type="text/babel" src="/app.jsx"></script>
+
+    <!-- Shared config/helpers first, then components, then the app -->
+    <script type="text/babel" src="/js/config.js"></script>
+    <script type="text/babel" src="/js/components/ProductCard.jsx"></script>
+    <script type="text/babel" src="/js/components/Nav.jsx"></script>
+    <script type="text/babel" src="/js/components/Hero.jsx"></script>
+    <script type="text/babel" src="/js/components/Features.jsx"></script>
+    <script type="text/babel" src="/js/components/CategorySection.jsx"></script>
+    <script type="text/babel" src="/js/components/Contact.jsx"></script>
+    <script type="text/babel" src="/js/components/Footer.jsx"></script>
+    <script type="text/babel" src="/js/components/MobileBar.jsx"></script>
+    <script type="text/babel" src="/js/App.jsx"></script>
   </body>
 </html>

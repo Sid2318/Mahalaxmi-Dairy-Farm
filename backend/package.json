@@ -1,11 +1,11 @@
 {
   "name": "mahalaxmi-backend",
   "version": "1.0.0",
-  "description": "Quotation API for Mahalaxmi Dairy Farm",
-  "main": "index.js",
+  "description": "Quotation API + static server for Mahalaxmi Dairy Farm",
+  "main": "server.js",
   "scripts": {
-    "start": "node index.js",
-    "dev": "node index.js"
+    "start": "node server.js",
+    "dev": "node server.js"
   },
   "dependencies": {
     "cors": "^2.8.5",

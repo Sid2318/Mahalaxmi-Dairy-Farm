@@ -1,0 +1,75 @@
+// Shared React hooks + helpers + image data (loaded once, used by all components)
+const { useEffect, useMemo, useState } = React;
+
+const LOGO = "/assets/logo.png";
+
+const rupee = (v) => (v == null ? null : `₹${v}/-`);
+
+// Section/decorative images (Unsplash)
+const U = (id, w, h) =>
+  `https://images.unsplash.com/photo-${id}?w=${w}&h=${h}&fit=crop&auto=format&q=70`;
+
+const IMG = {
+  hero: U("1550583724-b2692b85b150", 1600, 900),
+  dairyBanner: U("1683314573422-649a3c6ad784", 1200, 420),
+  veebaBanner: U("1563599175592-c58dc214deff", 1200, 420),
+};
+
+// A unique image for every product, keyed by its serial number (it.sr).
+// Branded/packaged goods use real pack-shots from Open Food Facts (OFF);
+// our own raw materials use raw-ingredient photos from Unsplash (RAW).
+const OFF = "https://images.openfoodfacts.org/images/products";
+const RAW = (id) =>
+  `https://images.unsplash.com/photo-${id}?w=600&h=400&fit=crop&auto=format&q=70`;
+
+const PRODUCT_IMAGES = {
+  1: `${OFF}/890/126/218/0016/front_en.5.400.jpg`,   // Malai Paneer (packaged)
+  2: `${OFF}/890/126/217/6552/front_en.11.400.jpg`,  // Malai Mawa (packaged)
+  3: RAW("1632640110804-58827a6b37fd"),              // Green Peas (raw)
+  4: RAW("1634467524884-897d0af5e104"),              // Sweet Corn (raw)
+  5: `${OFF}/890/126/220/0677/front_en.10.400.jpg`,  // Curd Pouch (packaged dahi)
+  6: `${OFF}/890/126/220/0011/front_en.3.400.jpg`,   // Curd Varna (packaged dahi)
+  7: `${OFF}/890/154/810/0011/front_en.3.400.jpg`,   // Nutralite spread
+  8: `${OFF}/890/126/201/0320/front_en.3.400.jpg`,   // Amul Butter
+  9: `${OFF}/890/126/201/0016/front_en.53.400.jpg`,  // Amul Butter (plate)
+  10: `${OFF}/890/126/202/0305/front_en.3.400.jpg`,  // Amul Process Cheese
+  11: `${OFF}/890/126/202/0091/front_en.4.400.jpg`,  // Cheese Cube (process cheese)
+  12: `${OFF}/890/126/202/0541/front_en.7.400.jpg`,  // Amul Mozzarella
+  13: RAW("1770833255726-5db635f26abd"),             // Mozzarella (raw)
+  14: `${OFF}/890/126/215/1863/front_en.6.400.jpg`,  // Amul Fresh Cream
+  15: RAW("1562114808-b4b33cf60f4f"),                // Fresh Cream (raw)
+  16: RAW("1573812461383-e5f8b759d12e"),             // Ghee (raw jar)
+  17: `${OFF}/890/606/940/0619/front_en.3.400.jpg`,  // Veeba White Pasta Dressing
+  18: `${OFF}/890/606/940/1869/front_en.3.400.jpg`,  // Veeba Pizza Pasta Herby Tomato
+  19: `${OFF}/890/606/940/7595/front_en.4.400.jpg`,  // Veeba Tandoori Mayo
+  20: `${OFF}/890/606/940/0060/front_en.21.400.jpg`, // Veeba Chipotle
+  21: `${OFF}/890/606/940/3054/front_en.23.400.jpg`, // Veeba Pasta/Makhni Sauce
+  22: `${OFF}/890/606/940/0039/front_en.3.400.jpg`,  // Veeba Honey Mustard
+  23: `${OFF}/890/606/940/0473/front_en.3.400.jpg`,  // Veeba Cheese & Jalapeño
+  24: `${OFF}/890/606/940/3436/front_en.3.400.jpg`,  // Veeba Cheesy Melt (Gouda)
+  25: `${OFF}/890/606/940/0022/front_en.3.400.jpg`,  // Veeba Thousand Island
+  26: `${OFF}/890/606/940/2644/front_en.4.400.jpg`,  // Veeba Eggless Mayonnaise
+  27: `${OFF}/890/606/940/5348/front_en.3.400.jpg`,  // Veeba Schezwan Chutney
+  28: `${OFF}/890/606/940/4778/front_en.3.400.jpg`,  // Veeba Garlic Chilli Chutney
+};
+
+const EMOJI = [
+  [/panner|paneer|mawa/i, "🧀"],
+  [/pease|peas/i, "🫛"],
+  [/corn/i, "🌽"],
+  [/curd/i, "🥛"],
+  [/cheese|mozrella|mozzarella/i, "🧀"],
+  [/butter/i, "🧈"],
+  [/cream/i, "🥛"],
+  [/ghee/i, "🫙"],
+];
+
+const BANNERS = { DAIRY: IMG.dairyBanner, VEEBA: IMG.veebaBanner };
+
+function pickImage(it) {
+  return PRODUCT_IMAGES[it.sr] || RAW("1550583724-b2692b85b150");
+}
+function pickEmoji(name) {
+  const hit = EMOJI.find(([re]) => re.test(name));
+  return hit ? hit[1] : "🍽️";
+}

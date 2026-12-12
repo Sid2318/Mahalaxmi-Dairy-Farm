@@ -1,5 +1,5 @@
-// Quotation data extracted from Mahalaxmi.xlsx
-// Rates are shown in INR. `null` means "on request / not quoted".
+// Quotation data model — extracted from Mahalaxmi.xlsx
+// Rates are in INR. `null` means "on request / not quoted".
 
 const company = {
   name: "MAHALAXMI DAIRY FARM",
@@ -52,4 +52,8 @@ const categories = [
   },
 ];
 
-module.exports = { company, categories };
+function getQuotation() {
+  return { company, categories, updatedAt: new Date().toISOString() };
+}
+
+module.exports = { company, categories, getQuotation };
