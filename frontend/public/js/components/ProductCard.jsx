@@ -18,13 +18,15 @@ function ProductCard({ it }) {
         <span className="card-brand">{it.brand}</span>
       </div>
       <div className="card-body">
-        <h3 className="card-title">{it.item}</h3>
-        <p className="card-unit">per {it.unit}</p>
+        <div className="card-info">
+          <h3 className="card-title">{it.item}</h3>
+          <p className="card-unit">per {it.unit}</p>
+        </div>
         <div className="card-price">
           {hasPrice ? (
             <>
-              {mrp && final && mrp !== final && <span className="mrp">{mrp}</span>}
               <span className="final">{final || mrp}</span>
+              {mrp && final && mrp !== final && <span className="mrp">{mrp}</span>}
             </>
           ) : (
             <span className="on-request">On request</span>
