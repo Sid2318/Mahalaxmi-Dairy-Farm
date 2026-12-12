@@ -54,7 +54,7 @@ body {
   overflow-x: auto; border: 1px solid var(--border);
   border-radius: 12px; background: #fff;
 }
-table { width: 100%; border-collapse: collapse; min-width: 620px; }
+table { width: 100%; border-collapse: collapse; }
 thead th {
   background: #f3efe4; color: var(--green-dark); text-align: left;
   padding: 12px 14px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.4px;
@@ -73,3 +73,61 @@ tbody tr:hover { background: #faf7ef; }
 .state.error { color: #b91c1c; }
 .footer { margin-top: 40px; text-align: center; font-size: 0.85rem; color: var(--muted); }
 .muted { opacity: 0.8; }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 720px) {
+  .page { padding: 16px 12px 48px; }
+  .hero { padding: 24px 18px; border-radius: 14px; }
+  .hero h1 { font-size: 1.5rem; }
+  .tagline { font-size: 0.9rem; }
+  .company-meta { gap: 6px 14px; font-size: 0.78rem; }
+  .address { font-size: 0.78rem; }
+  .toolbar { justify-content: stretch; }
+  .search { max-width: none; }
+}
+
+/* ---------- Phone: turn each table row into a card ---------- */
+@media (max-width: 560px) {
+  .table-wrap { border: none; background: transparent; overflow: visible; }
+
+  table, tbody, tr, td { display: block; width: 100%; }
+
+  /* Hide the header row (labels are shown per-cell instead) */
+  thead { display: none; }
+
+  tr {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 6px 4px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  }
+  tr:hover { background: #fff; }
+
+  td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    border: none;
+    border-top: 1px solid #f1eee4;
+    padding: 9px 14px;
+    font-size: 0.9rem;
+    text-align: right;
+  }
+  td:first-child { border-top: none; }
+
+  /* The column label, pulled from the data-label attribute */
+  td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    font-size: 0.68rem;
+    letter-spacing: 0.4px;
+    text-align: left;
+  }
+
+  .item-name { font-size: 1rem; }
+}

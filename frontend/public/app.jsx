@@ -91,12 +91,12 @@ function App() {
               <tbody>
                 {cat.items.map((it, i) => (
                   <tr key={cat.name + "-" + it.sr + "-" + i}>
-                    <td>{it.sr}</td>
-                    <td className="item-name">{it.item}</td>
-                    <td>{it.unit}</td>
-                    <td className="mrp">{rupee(it.mrp)}</td>
-                    <td className="final">{rupee(it.finalRate)}</td>
-                    <td>
+                    <td data-label="Sr.">{it.sr}</td>
+                    <td data-label="Item" className="item-name">{it.item}</td>
+                    <td data-label="Unit">{it.unit}</td>
+                    <td data-label="M.R.P. / Market" className="mrp">{rupee(it.mrp)}</td>
+                    <td data-label="Final Rate" className="final">{rupee(it.finalRate)}</td>
+                    <td data-label="Brand">
                       <span className="brand">{it.brand}</span>
                     </td>
                   </tr>
