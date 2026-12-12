@@ -12,21 +12,43 @@ const IMG = {
   veebaBanner: U("1563599175592-c58dc214deff", 1200, 420),
 };
 
-const PRODUCT_IMAGES = [
-  [/panner|paneer/i, "1793093399980-78c115de8377"],
-  [/mawa/i, "1793093399980-78c115de8377"],
-  [/pease|peas/i, "1592394533824-9440e5d68530"],
-  [/corn/i, "1634467524884-897d0af5e104"],
-  [/curd/i, "1518552782168-0396d0079475"],
-  [/mozrella|mozzarella/i, "1589881133595-a3c085cb731d"],
-  [/cheese/i, "1631379578550-7038263db699"],
-  [/butter/i, "1589985270826-4b7bb135bc9d"],
-  [/cream/i, "1518552782168-0396d0079475"],
-  [/ghee/i, "1573812461383-e5f8b759d12e"],
-  // Veeba sauces / dips — rotate a few so cards don't all look identical
-  [/tomato|makhni|schezwan|chili|mexican/i, "1472476443507-c7a5948772fc"],
-  [/dip|mayo|dressing|sauce|gravy|spread|mustard|chipotle|jalap|island|gouda|honey/i, "1551437424-8d2ccf214a19"],
-];
+// A unique image for every product, keyed by its serial number (it.sr).
+// Branded/packaged goods use real pack-shots from Open Food Facts (OFF);
+// our own raw materials use raw-ingredient photos from Unsplash (RAW).
+const OFF = "https://images.openfoodfacts.org/images/products";
+const RAW = (id) =>
+  `https://images.unsplash.com/photo-${id}?w=600&h=400&fit=crop&auto=format&q=70`;
+
+const PRODUCT_IMAGES = {
+  1: `${OFF}/890/126/218/0016/front_en.5.400.jpg`,   // Malai Paneer (packaged)
+  2: `${OFF}/890/126/217/6552/front_en.11.400.jpg`,  // Malai Mawa (packaged)
+  3: RAW("1632640110804-58827a6b37fd"),              // Green Peas (raw)
+  4: RAW("1634467524884-897d0af5e104"),              // Sweet Corn (raw)
+  5: `${OFF}/890/126/220/0677/front_en.10.400.jpg`,  // Curd Pouch (packaged dahi)
+  6: `${OFF}/890/126/220/0011/front_en.3.400.jpg`,   // Curd Varna (packaged dahi)
+  7: `${OFF}/890/154/810/0011/front_en.3.400.jpg`,   // Nutralite spread
+  8: `${OFF}/890/126/201/0320/front_en.3.400.jpg`,   // Amul Butter
+  9: `${OFF}/890/126/201/0016/front_en.53.400.jpg`,  // Amul Butter (plate)
+  10: `${OFF}/890/126/202/0305/front_en.3.400.jpg`,  // Amul Process Cheese
+  11: `${OFF}/890/126/202/0091/front_en.4.400.jpg`,  // Cheese Cube (process cheese)
+  12: `${OFF}/890/126/202/0541/front_en.7.400.jpg`,  // Amul Mozzarella
+  13: RAW("1770833255726-5db635f26abd"),             // Mozzarella (raw)
+  14: `${OFF}/890/126/215/1863/front_en.6.400.jpg`,  // Amul Fresh Cream
+  15: RAW("1562114808-b4b33cf60f4f"),                // Fresh Cream (raw)
+  16: RAW("1573812461383-e5f8b759d12e"),             // Ghee (raw jar)
+  17: `${OFF}/890/606/940/0619/front_en.3.400.jpg`,  // Veeba White Pasta Dressing
+  18: `${OFF}/890/606/940/1869/front_en.3.400.jpg`,  // Veeba Pizza Pasta Herby Tomato
+  19: `${OFF}/890/606/940/7595/front_en.4.400.jpg`,  // Veeba Tandoori Mayo
+  20: `${OFF}/890/606/940/0060/front_en.21.400.jpg`, // Veeba Chipotle
+  21: `${OFF}/890/606/940/3054/front_en.23.400.jpg`, // Veeba Pasta/Makhni Sauce
+  22: `${OFF}/890/606/940/0039/front_en.3.400.jpg`,  // Veeba Honey Mustard
+  23: `${OFF}/890/606/940/0473/front_en.3.400.jpg`,  // Veeba Cheese & Jalapeño
+  24: `${OFF}/890/606/940/3436/front_en.3.400.jpg`,  // Veeba Cheesy Melt (Gouda)
+  25: `${OFF}/890/606/940/0022/front_en.3.400.jpg`,  // Veeba Thousand Island
+  26: `${OFF}/890/606/940/2644/front_en.4.400.jpg`,  // Veeba Eggless Mayonnaise
+  27: `${OFF}/890/606/940/5348/front_en.3.400.jpg`,  // Veeba Schezwan Chutney
+  28: `${OFF}/890/606/940/4778/front_en.3.400.jpg`,  // Veeba Garlic Chilli Chutney
+};
 
 const EMOJI = [
   [/panner|paneer|mawa/i, "🧀"],
@@ -39,9 +61,8 @@ const EMOJI = [
   [/ghee/i, "🫙"],
 ];
 
-function pickImage(name) {
-  const hit = PRODUCT_IMAGES.find(([re]) => re.test(name));
-  return hit ? U(hit[1], 600, 400) : U("1563599175592-c58dc214deff", 600, 400);
+function pickImage(it) {
+  return PRODUCT_IMAGES[it.sr] || RAW("1550583724-b2692b85b150");
 }
 function pickEmoji(name) {
   const hit = EMOJI.find(([re]) => re.test(name));
@@ -58,7 +79,7 @@ function ProductCard({ it }) {
       <div className="card-media">
         {!broken && (
           <img
-            src={pickImage(it.item)}
+            src={pickImage(it)}
             alt={it.item}
             loading="lazy"
             onError={() => setBroken(true)}
@@ -136,7 +157,7 @@ function App() {
       <nav className="nav">
         <div className="nav-inner">
           <a className="nav-brand" href="#top">
-            <span className="nav-logo">🐄</span>
+            <img className="nav-logo" src="/logo.png" alt="Mahalaxmi Dairy Farm" />
             <span>
               Mahalaxmi <em>Dairy Farm</em>
             </span>
@@ -155,6 +176,7 @@ function App() {
       <header id="top" className="hero" style={{ backgroundImage: `url(${IMG.hero})` }}>
         <div className="hero-overlay">
           <div className="hero-content">
+            <img className="hero-logo" src="/logo.png" alt="Mahalaxmi Dairy Farm" />
             <span className="hero-eyebrow">Wholesale Dairy &amp; Food Supplies · Pune</span>
             <h1>{company.name}</h1>
             <p className="hero-tagline">
@@ -206,13 +228,27 @@ function App() {
         </div>
 
         <div className="toolbar">
-          <input
-            className="search"
-            type="text"
-            placeholder="🔍  Search item or brand…"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
+          <div className="search-wrap">
+            <input
+              className="search"
+              type="text"
+              placeholder="🔍  Search item or brand…"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+            {query && (
+              <button className="search-clear" onClick={() => setQuery("")} aria-label="Clear">
+                ✕
+              </button>
+            )}
+          </div>
+          <div className="cat-chips">
+            {data.categories.map((cat) => (
+              <a key={cat.name} className="chip" href={`#cat-${cat.name}`}>
+                {cat.name} <span>{cat.items.length}</span>
+              </a>
+            ))}
+          </div>
         </div>
 
         {filtered.length === 0 && (
@@ -220,7 +256,7 @@ function App() {
         )}
 
         {filtered.map((cat) => (
-          <section key={cat.name} className="category">
+          <section key={cat.name} id={`cat-${cat.name}`} className="category">
             <div
               className="category-banner"
               style={{ backgroundImage: `url(${banners[cat.name] || IMG.dairyBanner})` }}
@@ -282,6 +318,21 @@ function App() {
           Price list last updated {new Date(data.updatedAt).toLocaleDateString()}
         </p>
       </footer>
+
+      {/* MOBILE STICKY ACTION BAR */}
+      <div className="mobile-bar">
+        <a className="mobile-bar-btn call" href={`tel:${company.phones[0]}`}>
+          📞 Call
+        </a>
+        <a
+          className="mobile-bar-btn wa"
+          href={`https://wa.me/91${company.phones[0]}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          💬 WhatsApp
+        </a>
+      </div>
     </div>
   );
 }
